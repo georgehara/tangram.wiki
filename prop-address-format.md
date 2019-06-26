@@ -17,4 +17,4 @@ The unique seeds exist to ensure that the address body and checksum are specific
 
 An address prefix and version should still be present for users to see, and for software that works with multiple currencies to make quick decisions, but they are not required for transactions (so long as each version would have different seeds for body and checksum).
 
-For user friendly addresses, the encoding should be base 32 because on mobile keyboards both letters and digits can be typed with a single tap, while having lower and upper case letters can require 2 taps. Maybe not that important since address will most likely be copy-pasted on mobile.
+For user friendly addresses, the encoding should be base 32 because on mobile keyboards both letters and digits can be typed with a single tap, while having lower and upper case letters can require 2 taps. Maybe not that important since addresses will most likely be copy-pasted on mobile.
