@@ -77,7 +77,7 @@ Replace line
 
 
 ## 6.
-Make some changes in configuration file "\Cypher2\vault.json":
+Make some changes in the configuration file "\Cypher2\vault.json":
 
 Replace line
 	`"address": "127.0.0.1:8200",`
