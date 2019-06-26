@@ -1,6 +1,6 @@
 # MULTIPLE INSTANCES OF TANGRAM (for developers)
 
-Developers can run multiple instances of the Tangram CLI / "Cypher" on the same computer, to easily make payments from one instance to the other.
+Developers can run multiple instances of the Tangram CLI / "Cypher" on the same computer, to easily make payments from one instance to the other, to understand how the code works and trace bugs.
 
 Running multiple instances requires a bit of acrobatics because there are several components (Tangram, Vault, Tor) which may use the same processes, network ports, configuration files and databases.
 
