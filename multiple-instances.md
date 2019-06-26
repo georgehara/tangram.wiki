@@ -1,4 +1,4 @@
-MULTIPLE INSTANCES OF TANGRAM (for developers)
+# MULTIPLE INSTANCES OF TANGRAM (for developers)
 
 Developers can run multiple instances of the Tangram CLI / "Cypher" on the same computer, to easily make payments from one instance to the other.
 
@@ -18,21 +18,21 @@ The solution might not open because a Nuget package, Secp256k1-ZKP.Net, has an i
 Make some changes in the code file "\Cypher\ApplicationLayer\Vault\VaultService.cs":
 
 After line
-	private Process vaultProcess;
+	`private Process vaultProcess;`
 add line
-	private string vaultProcessName;
+	`private string vaultProcessName;`
 
 Replace lines
-	var vaultProcesses = Process.GetProcessesByName("vault");
-	if (vaultProcesses.Length == 1)
+	`var vaultProcesses = Process.GetProcessesByName("vault");`
+	`if (vaultProcesses.Length == 1)`
 with lines
-	var vaultProcesses = string.IsNullOrEmpty(vaultProcessName) ? null : Process.GetProcessesByName(vaultProcessName);
-	if (vaultProcesses != null && vaultProcesses.Length == 1)
+	`var vaultProcesses = string.IsNullOrEmpty(vaultProcessName) ? null : Process.GetProcessesByName(vaultProcessName);`
+	`if (vaultProcesses != null && vaultProcesses.Length == 1)`
 	
 After line
-	vaultProcess.BeginOutputReadLine();
+	`vaultProcess.BeginOutputReadLine();`
 add line
-	vaultProcessName = vaultProcess.ProcessName;
+	`vaultProcessName = vaultProcess.ProcessName;`
 
 
 Build and run the solution.
@@ -53,30 +53,30 @@ Probably a good idea to also delete "servicetoken" and "shard", but haven't seed
 Make some changes in the code file "\Cypher2\ApplicationLayer\Vault\VaultService.cs":
 
 Replace line
-	return "vault.exe";
+	`return "vault.exe";`
 with line
-	return "vault2.exe";
+	`return "vault2.exe";`
 	
 And replace the line below that (for non-Windows)
-	return "vault";
+	`return "vault";`
 with line
-	return "vault2";
+	`return "vault2";`
 
 
 Make some changes in the configuration file "\Cypher2\appsettings.json":
 
 Replace line
-	"endpoint": "http://127.0.0.1:8200/",
+	`"endpoint": "http://127.0.0.1:8200/",`
 with line (the new port can't be 8200 or 8201)
-	"endpoint": "http://127.0.0.1:8210/",
+	`"endpoint": "http://127.0.0.1:8210/",`
 
 	
 Make some changes in configuration file "\Cypher2\vault.json":
 
 Replace line
-	"address": "127.0.0.1:8200",
+	`"address": "127.0.0.1:8200",`
 with line
-	"address": "127.0.0.1:8210",
+	`"address": "127.0.0.1:8210",`
 
 
 Open "\Cypher\Cypher.sln" and "\Cypher2\Cypher2.sln" in Visual Studio. Run (in debug) both solutions.
