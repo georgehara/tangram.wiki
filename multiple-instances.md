@@ -7,6 +7,7 @@ Running multiple instances requires a bit of acrobatics because there are severa
 "Cypher" will attempt to stop any previous instance of Vault upon start. This happens even if the file path and name of "vault.exe" is different, because the process name is the same (which is the file name without extension).
 
 
+## 1.
 Get the source code from GitHub. Unzip / clone the archive and place it in a Tangram development folder.
 
 
@@ -15,26 +16,28 @@ Open the solution "\Cypher\Cypher.sln" in Visual Studio (or your desired dev too
 The solution might not open because a Nuget package, Secp256k1-ZKP.Net, has an issue. Solving this, manually, is outside the scope of this tutorial.
 
 
+## 2.
 Make some changes in the code file "\Cypher\ApplicationLayer\Vault\VaultService.cs":
 
 After line
 	`private Process vaultProcess;`
-add line
+Add line
 	`private string vaultProcessName;`
 
 Replace lines
 	`var vaultProcesses = Process.GetProcessesByName("vault");`
 	`if (vaultProcesses.Length == 1)`
-with lines
+With lines
 	`var vaultProcesses = string.IsNullOrEmpty(vaultProcessName) ? null : Process.GetProcessesByName(vaultProcessName);`
 	`if (vaultProcesses != null && vaultProcesses.Length == 1)`
 	
 After line
 	`vaultProcess.BeginOutputReadLine();`
-add line
+Add line
 	`vaultProcessName = vaultProcess.ProcessName;`
 
 
+## 3.
 Build and run the solution.
 
 Once "Cypher" runs, it downloads "vault.exe" and puts it in the Bin folder from where it runs, and anything else it needs. Once the vault is automatically created (and the keys are displayed), exit "Cypher".
@@ -50,35 +53,39 @@ There, delete the following files and folders: "onion", "wallet", "appsettings.j
 Probably a good idea to also delete "servicetoken" and "shard", but haven't seed the need for that.
 
 
+## 4.
 Make some changes in the code file "\Cypher2\ApplicationLayer\Vault\VaultService.cs":
 
 Replace line
 	`return "vault.exe";`
-with line
+With line
 	`return "vault2.exe";`
 	
 And replace the line below that (for non-Windows)
 	`return "vault";`
-with line
+With line
 	`return "vault2";`
 
 
+## 5.
 Make some changes in the configuration file "\Cypher2\appsettings.json":
 
 Replace line
 	`"endpoint": "http://127.0.0.1:8200/",`
-with line (the new port can't be 8200 or 8201)
+With line (the new port can't be 8200 or 8201)
 	`"endpoint": "http://127.0.0.1:8210/",`
 
-	
+
+## 6.
 Make some changes in configuration file "\Cypher2\vault.json":
 
 Replace line
 	`"address": "127.0.0.1:8200",`
-with line
+With line
 	`"address": "127.0.0.1:8210",`
 
 
+## 7.
 Open "\Cypher\Cypher.sln" and "\Cypher2\Cypher2.sln" in Visual Studio. Run (in debug) both solutions.
 
 "Cypher" has already created a vault, but "Cypher2" will create it now.
