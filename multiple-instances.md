@@ -21,19 +21,19 @@ Make some changes in the code file "\Cypher\ApplicationLayer\Vault\VaultService.
 
 After line
 	`private Process vaultProcess;`
-Add line
+<br/>add line
 	`private string vaultProcessName;`
 
 Replace lines
-	`var vaultProcesses = Process.GetProcessesByName("vault");`
-	`if (vaultProcesses.Length == 1)`
-With lines
-	`var vaultProcesses = string.IsNullOrEmpty(vaultProcessName) ? null : Process.GetProcessesByName(vaultProcessName);`
-	`if (vaultProcesses != null && vaultProcesses.Length == 1)`
+<br/>	`var vaultProcesses = Process.GetProcessesByName("vault");`
+<br/>	`if (vaultProcesses.Length == 1)`
+<br/>with lines
+<br/>	`var vaultProcesses = string.IsNullOrEmpty(vaultProcessName) ? null : Process.GetProcessesByName(vaultProcessName);`
+<br/>	`if (vaultProcesses != null && vaultProcesses.Length == 1)`
 	
 After line
 	`vaultProcess.BeginOutputReadLine();`
-Add line
+<br/>add line
 	`vaultProcessName = vaultProcess.ProcessName;`
 
 
@@ -58,12 +58,12 @@ Make some changes in the code file "\Cypher2\ApplicationLayer\Vault\VaultService
 
 Replace line
 	`return "vault.exe";`
-With line
+<br/>with line
 	`return "vault2.exe";`
 	
 And replace the line below that (for non-Windows)
 	`return "vault";`
-With line
+<br/>with line
 	`return "vault2";`
 
 
@@ -72,7 +72,7 @@ Make some changes in the configuration file "\Cypher2\appsettings.json":
 
 Replace line
 	`"endpoint": "http://127.0.0.1:8200/",`
-With line (the new port can't be 8200 or 8201)
+<br/>with line (the new port can't be 8200 or 8201)
 	`"endpoint": "http://127.0.0.1:8210/",`
 
 
@@ -81,7 +81,7 @@ Make some changes in configuration file "\Cypher2\vault.json":
 
 Replace line
 	`"address": "127.0.0.1:8200",`
-With line
+<br/>with line
 	`"address": "127.0.0.1:8210",`
 
 
