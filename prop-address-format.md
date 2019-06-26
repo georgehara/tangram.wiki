@@ -9,7 +9,7 @@ Proposed format:
 * Prefix (like "tgm_"). Used for quick detection, but not required for transactions.
 * Version (also used for network type: testnet, mainnet). Used for quick detection, but not required for transactions. Each version should have different seeds (see below).
 * Body = Sha256(Address seed || Public key).
-* Checksum = First 4 bytes of SHA256(Address checksum seed || Public key).
+* Checksum = First 4 bytes of SHA256(Address checksum seed || Body).
 
 The checksum exists to virtually eliminate typing / copying mistakes, which will greatly decrease the chances of users sending coins to addresses that are not owned by anyone.
 
