@@ -8,12 +8,12 @@ Current address generation is in "`WalletService.NetworkAddress([public key])`" 
 Proposed format:
 * Prefix (like "tgm_"). Used for quick detection, but not required for transactions. Fixed size.
 * Version (also used for network type: testnet, mainnet). Each version should have different seeds (see below). Fixed size.
-* Body = Base32Text(Sha256(Address seed || Version || Public key)). Variable size.
-* Checksum = Base32Text(First 4 bytes of SHA256(Address checksum seed || Version || Body)). Fixed size, at the end.
+* Body = Base32Text(Sha256(Body seed || Version || Public key)). Variable size.
+* Checksum = Base32Text(First 4 bytes of SHA256(Checksum seed || Version || Body)). Fixed size, at the end.
 
 The checksum exists to virtually eliminate typing and copy-paste mistakes, which will greatly decrease the chances of users sending coins to addresses that are not owned by anyone.
 
-The unique seeds exist to ensure that the address body and checksum are specific to Tangram. This eliminates the need to have a Tangram specific address prefix, like "tgm_1234567890". This way, even if a different cryptocurrency uses the same address format and algorithms, by using different seeds the body and checksum would not match in Tangram wallets and would therefore be (cryptographically) rejected.
+The unique seeds exist to ensure that the address body and checksum are specific to Tangram. This eliminates the need to have a Tangram specific address prefix, like "tgm_1234567890". This way, even if a different cryptocurrency uses the same address format and algorithms, by using different seeds the body and checksum would not match in Tangram wallets and would therefore be (cryptographically) rejected. The seeds are separate for mainnet and testnet.
 
 An address prefix should still be present for users to see, and for software that works with multiple currencies to be able to make quick decisions, but is not required for transactions.
 
