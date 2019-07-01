@@ -1,6 +1,6 @@
 # ADDRESS FORMAT PROPOSAL
 
-Address format proposal to greatly reduce typing / copying mistakes.
+Address format proposal to greatly reduce typing and copy-paste mistakes.
 
 Current address generation is in "`WalletService.NetworkAddress([public key])`" and uses the encoding of the Bitcoin address standard, which is a simple bytes to text conversion.
 
@@ -13,11 +13,19 @@ Proposed format:
 
 The checksum exists to virtually eliminate typing and copy-paste mistakes, which will greatly decrease the chances of users sending coins to addresses that are not owned by anyone.
 
+The prefix makes it easy for people to distinguish Tangram addresses, but is not required for transactions. A prefix should still be present for users to see, and for software that works with multiple currencies to be able to make quick decisions.
+
+The version is encoded as separate text in order to make it easy for address parsers to know whether they should process an address without decoding the entire text to a byte array (which could cause exceptions).
+
+The address body and checksum are formatted in base 32, with the Crockford alphabet; they are case insensitive. For user friendly addresses, the encoding should be base 32 because it's easier to spell them, and on mobile keyboards both letters and digits can be typed with a single tap, while having lower and upper case letters can require 2 taps. Maybe not that important since addresses will most likely be copy-pasted on mobile.
+
+The textual checksum has a fixed size so that parsers don't require a separator to be able to extract the checksum.
+
+Textual checksums with a different last character may be valid for the same address body because of how bytes are (not) aligned to characters.
+
+There is no major advantage for independently encoding to text the address body and checksum. They could be encoded as a single text. The only minor advantage is that the textual body could be processed separately, yet still have the same value as when it's a part of a full Tangram address, so it's visually easy to distinguish it from the checksum.
+
 The unique seeds exist to ensure that the address body and checksum are specific to Tangram. This eliminates the need to have a Tangram specific address prefix, like "tgm_1234567890". This way, even if a different cryptocurrency uses the same address format and algorithms, by using different seeds the body and checksum would not match in Tangram wallets and would therefore be (cryptographically) rejected. The seeds are separate for mainnet and testnet.
-
-An address prefix should still be present for users to see, and for software that works with multiple currencies to be able to make quick decisions, but is not required for transactions.
-
-For user friendly addresses, the encoding should be base 32 because it's easier to spell them, and on mobile keyboards both letters and digits can be typed with a single tap, while having lower and upper case letters can require 2 taps. Maybe not that important since addresses will most likely be copy-pasted on mobile.
 
 Examples of Tangram addresses:
 * With prefix = tgm_1QBM7HJ1KR0DCWAG1QE4QXP8HT5G4HKRN5WS6Q4V1T6ZH064RTMNGBCWYZ08
