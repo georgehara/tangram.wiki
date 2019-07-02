@@ -36,7 +36,7 @@ Examples of Tangram addresses (for mainnet):
 For the testnet, the same public key produces the following address: tgm_0W9AZ0FMX2TPMH1NJQ528GFVG7PK58A6R5D30P6N52HFXV4KSN65GJYHKB8GZ
 
 
-CONSIDERATIONS
+## CONSIDERATIONS
 
 This is a scenario to consider when deciding how many bytes to use for the cheksum, and what base for the text conversion.
 
